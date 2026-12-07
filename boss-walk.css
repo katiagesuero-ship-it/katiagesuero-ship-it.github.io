@@ -1,0 +1,153 @@
+/* Modalità "Entra come Boss" — HUD, prompt e PC della scrivania */
+.scene-controls .enter-walk{background:var(--coral);color:var(--graphite);box-shadow:3px 3px 0 var(--graphite)}
+.scene-controls .enter-walk:hover{background:var(--yellow);color:var(--graphite)}
+
+/* In camminata si nascondono i comandi della vista dall'alto */
+.walk-mode .campus-header,.walk-mode .scene-controls,.walk-mode .scene-help,.walk-mode .context-panel,
+.walk-mode .context-panel-toggle,.walk-mode .campus-legend{display:none!important}
+.walk-mode #scene{cursor:grab}
+.walk-mode #scene:active{cursor:grabbing}
+
+.walk-hud{position:absolute;inset:0;z-index:6;pointer-events:none}
+.walk-hud[hidden],.walk-prompt[hidden],.boss-desktop[hidden]{display:none!important}
+.walk-room{position:absolute;left:24px;top:20px;background:var(--graphite);color:#fff;padding:10px 16px;box-shadow:5px 5px 0 var(--coral)}
+.walk-room span{display:block;font-size:10px;font-weight:800;letter-spacing:1.6px;color:var(--yellow)}
+.walk-room b{font-size:20px;letter-spacing:-.4px}
+.walk-help{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#171d30d9;color:#fff;padding:9px 14px;font-size:12px;white-space:nowrap}
+.walk-help kbd,.walk-prompt kbd,.boss-desktop kbd{display:inline-block;min-width:20px;padding:1px 6px;margin:0 2px;border:1px solid #ffffff55;border-bottom-width:2px;font:700 11px/1.5 inherit;text-align:center}
+.walk-exit{pointer-events:auto;position:absolute;right:24px;top:20px;border:0;padding:11px 14px;background:var(--graphite);color:#fff;font-size:12px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--electric)}
+.walk-exit:hover{background:var(--electric)}
+
+.walk-prompt{position:absolute;z-index:7;left:50%;bottom:76px;transform:translateX(-50%);background:var(--warm);color:var(--graphite);padding:12px 18px;font-weight:750;border-left:6px solid var(--yellow);box-shadow:8px 8px 0 #171d3040;animation:walk-pop .18s ease-out}
+.walk-prompt kbd{border-color:#171d3066;background:#fff}
+@keyframes walk-pop{from{opacity:0;transform:translate(-50%,8px)}}
+
+/* Da seduti: barra in basso con PC, persone in ufficio, alzarsi */
+.walk-seated{position:absolute;z-index:8;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 40px);background:#fffaf3ee;border-radius:999px;padding:8px;box-shadow:0 14px 34px -14px #3a2a1a88;animation:walk-pop .2s ease-out}
+.walk-seated[hidden]{display:none}
+.walk-seated button{border:0;border-radius:999px;padding:9px 14px;font:700 13px inherit;font-family:inherit;background:#fff;color:#202740;cursor:pointer;box-shadow:0 0 0 1px #ecdcc6 inset}
+.walk-seated button:hover{background:#fff1e4}
+.walk-seated .walk-seated__pc{background:#202740;color:#fff;box-shadow:none}
+.walk-seated span{display:flex;gap:6px;flex-wrap:wrap}
+.walk-seated kbd{border-color:#20274055}
+.walk-mode:has(.walk-seated:not([hidden])) .walk-help{display:none}
+
+/* PC del Boss: monitor con desktop FacilITy */
+.boss-pc{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#0d112055,#0d1120b0);animation:walk-fade .25s ease-out}
+.boss-pc[hidden]{display:none!important}
+@keyframes walk-fade{from{opacity:0}}
+.boss-pc__monitor{display:grid;justify-items:center;width:min(1120px,94%);height:min(720px,90%)}
+.boss-pc__screen{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;border:12px solid #f6efe4;box-shadow:0 0 0 2px #d9c6ad,0 34px 80px -20px #000a;
+  background:radial-gradient(900px 500px at 85% 0%,#ffd8c8 0,transparent 60%),radial-gradient(800px 500px at 0% 100%,#d9e1ff 0,transparent 55%),linear-gradient(135deg,#fff6ec,#f3ecff);display:grid;grid-template-rows:auto 1fr;font-family:"Segoe UI Variable","Segoe UI",Inter,system-ui,sans-serif;color:#202740}
+.boss-pc__stand-foot{width:160px;height:26px;background:linear-gradient(#e6d8c4,#d2bfa4);border-radius:0 0 18px 18px;margin-top:-2px}
+.pc-bar{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#ffffffaa;backdrop-filter:blur(8px)}
+.pc-brand{font-size:20px;font-weight:300;margin-right:auto}.pc-brand b{color:#ff7048;font-weight:800}
+.pc-date{text-transform:capitalize;color:#6c7390;font-size:13px;font-weight:600}
+.pc-bar time{font-weight:800;font-variant-numeric:tabular-nums}
+.pc-bar button{border:0;border-radius:999px;padding:8px 13px;font:700 12px inherit;font-family:inherit;background:#fff;color:#202740;cursor:pointer;box-shadow:0 0 0 1px #ecdcc6 inset}
+.pc-bar .pc-stand{background:#ff8a66;color:#fff;box-shadow:none}
+.pc-bar kbd{border:1px solid #20274044;border-bottom-width:2px;padding:0 5px;font:700 10px inherit;margin-left:4px}
+.pc-home{display:grid;grid-template-columns:minmax(260px,.9fr) 1.3fr;gap:22px;padding:22px;min-height:0;overflow:auto}
+.pc-home[hidden]{display:none}
+.pc-widgets{display:grid;gap:14px;align-content:start}
+.pc-hello h1{margin:0;font-size:34px;letter-spacing:-.6px}
+.pc-hello p{margin:6px 0 0;color:#4a5068}.pc-hello b{color:#c9603f}
+.pc-card{background:#ffffffcc;border-radius:20px;padding:14px;box-shadow:0 10px 24px -18px #7a5a3a99}
+.pc-card h2{margin:0 0 10px;font-size:14px;color:#6c7390;text-transform:uppercase;letter-spacing:.8px}
+.pc-visitors{display:grid;gap:6px}
+.pc-visitor,.pc-meeting{display:flex;align-items:center;gap:10px;border:0;background:#fbf6ee;border-radius:14px;padding:6px 10px;cursor:pointer;font-family:inherit;color:inherit;text-align:left}
+.pc-visitor:hover,.pc-meeting:hover{background:#ffe9dc}
+.pc-visitor img{width:38px;height:38px;border-radius:50%;background:#fff}
+.pc-visitor span,.pc-meeting{display:grid}.pc-visitor small,.pc-meeting small{color:#7a8199;font-size:12px}
+.pc-meeting{width:100%;margin-bottom:6px}
+.pc-muted{margin:0;color:#9aa0b4;font-size:13px}
+.pc-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:start}
+.pc-app{border:0;border-radius:24px;padding:20px 10px;display:grid;justify-items:center;gap:10px;cursor:pointer;font-family:inherit;color:#202740;background:#ffffffd0;box-shadow:0 12px 26px -18px #7a5a3a99;transition:transform .15s}
+.pc-app:hover{transform:translateY(-3px)}
+.pc-app span{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:30px;background:#e3e9ff}
+.pc-app--coral span{background:#ffe3d6}.pc-app--yellow span{background:#fff1cf}.pc-app--violet span{background:#efe9fc}.pc-app--mint span{background:#e2f5ec}
+.pc-app b{font-size:14px}
+.pc-window{display:grid;grid-template-rows:auto 1fr;min-height:0;margin:14px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -22px #3a2a1a99}
+.pc-window[hidden]{display:none}
+.pc-window header{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#fbf6ee}
+.pc-window header button{border:0;border-radius:999px;padding:7px 12px;font:700 12px inherit;font-family:inherit;background:#fff;cursor:pointer;box-shadow:0 0 0 1px #ecdcc6 inset}
+.pc-window__body{min-height:0;overflow:auto}
+.pc-window__body iframe{width:100%;height:100%;border:0;display:block}
+.pc-people{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;padding:16px}
+.pc-person{border:0;background:#fbf6ee;border-radius:18px;padding:12px 6px;display:grid;justify-items:center;gap:2px;cursor:pointer;font-family:inherit;color:inherit}
+.pc-person:hover{background:#ffe9dc}.pc-person img{width:62px;height:62px;border-radius:50%}
+.pc-person small{font-size:11px;color:#7a8199;text-align:center}
+.pc-browser{padding:28px}.pc-browser p{color:#4a5068;line-height:1.55;max-width:560px}
+.pc-browser form{display:flex;gap:8px;max-width:640px}
+.pc-browser input{flex:1;border:0;background:#f7f0e6;border-radius:14px;padding:12px;font:15px inherit;font-family:inherit}
+.pc-browser button{border:0;border-radius:14px;padding:12px 18px;background:#ff8a66;color:#fff;font:800 14px inherit;font-family:inherit;cursor:pointer}
+body:has(.boss-pc:not([hidden])) .notification-bell{display:none}
+@media(max-width:850px){.pc-home{grid-template-columns:1fr}.pc-apps{grid-template-columns:repeat(2,1fr)}}
+
+@media(max-width:850px){.walk-help{display:none}.walk-room b{font-size:16px}}
+/* mentre il PC è aperto la campanella non deve coprire lo schermo (le notifiche sono dentro Direzione Rapida) */
+
+
+.boss-pc article{border-top:0;box-shadow:0 10px 24px -18px #7a5a3a99}
+.boss-pc .pc-hello{background:transparent;box-shadow:none;padding:4px 2px}
+/* se è aperta una finestra laterale (riunione, colloquio, Claudia) il PC si sposta a sinistra e resta tutto visibile */
+body:has(.team-chat:not([hidden])) .boss-pc,body:has(.claudia-chat:not(.team-chat):not([hidden])) .boss-pc{padding-right:min(430px,45vw);place-items:center start;padding-left:24px}
+body:has(.team-chat:not([hidden])) .boss-pc__monitor,body:has(.claudia-chat:not(.team-chat):not([hidden])) .boss-pc__monitor{width:100%}
+body:has(.team-chat:not([hidden])) .pc-home,body:has(.claudia-chat:not(.team-chat):not([hidden])) .pc-home{grid-template-columns:1fr}
+body:has(.team-chat:not([hidden])) .pc-apps,body:has(.claudia-chat:not(.team-chat):not([hidden])) .pc-apps{grid-template-columns:repeat(3,1fr)}
+/* vista ravvicinata del maxischermo */
+.walk-hud--screen .walk-help{display:none}
+.walk-hud--screen .walk-room{opacity:.6}
+.walk-hud--screen::after{content:"📺 Maxischermo · Esc o W A S D per tornare in sala";position:absolute;left:24px;bottom:22px;background:#171d30d9;color:#fff;padding:9px 14px;font-size:12px;border-radius:999px}
+
+/* Scrivania del Boss: «Ti aspettano» con azioni sul posto e Diario dei compiti (stessi dati della bacheca) */
+.pc-wait{display:flex;align-items:center;gap:10px;background:#fbf6ee;border-radius:14px;padding:7px 8px 7px 12px;margin-bottom:6px}
+.pc-wait span{display:grid;min-width:0;flex:1}.pc-wait small{color:#7a8199;font-size:11px}
+.pc-wait b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-wait button{flex:none;border:0;border-radius:999px;padding:7px 11px;font:700 12px inherit;font-family:inherit;background:#ff8a66;color:#fff;cursor:pointer}
+.pc-wait button:hover{background:#f36f49}
+.pc-pad{padding:20px}
+.pc-diary{padding:16px 18px 22px;display:grid;gap:12px}
+.pc-diary__intro{margin:0;color:#4a5068;font-size:14px}.pc-diary__hot{color:#c9603f}
+.pc-diary__tabs{display:flex;gap:6px;flex-wrap:wrap}
+.pc-diary__tabs button{border:0;border-radius:999px;padding:6px 12px;font:700 12px inherit;font-family:inherit;background:#fbf6ee;color:#202740;cursor:pointer}
+.pc-diary__tabs button.active{background:#202740;color:#fff}.pc-diary__tabs em{font-style:normal;opacity:.65}
+.pc-diary__phase h3{margin:4px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:#6c7390}
+.pc-diary__phase h3 em{font-style:normal;background:#f1ebe1;border-radius:999px;padding:1px 8px;margin-left:4px}
+.pc-diary__phase ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.pc-diary__row{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,180px) auto auto;align-items:center;gap:10px;border:0;border-left:5px solid #c9d3ff;border-radius:12px;background:#fffdf9;padding:7px 10px;font-family:inherit;color:inherit;text-align:left;cursor:pointer;box-shadow:0 0 0 1px #f0e5d6 inset}
+.pc-diary__row:hover{background:#fff3ea}
+.pc-diary__phase--yellow .pc-diary__row{border-left-color:#f7c04a}.pc-diary__phase--blue .pc-diary__row{border-left-color:#5c7be8}
+.pc-diary__phase--coral .pc-diary__row{border-left-color:#ff8a66}.pc-diary__phase--mint .pc-diary__row{border-left-color:#3fae80}
+.pc-diary__row b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc-diary__who{display:flex;align-items:center;gap:6px;font-size:12px;color:#4a5068;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pc-diary__who img,.pc-diary__who .pc-noface{width:24px;height:24px;border-radius:50%;background:#fff;flex:none}
+.pc-diary__state{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;background:#e3e9ff;color:#3550c0}
+.pc-diary__state--yellow{background:#fff1cf;color:#8a6400}.pc-diary__state--coral{background:#ffe3d6;color:#b44a2a}.pc-diary__state--mint{background:#e2f5ec;color:#25724f}
+.pc-diary__act{font-size:11px;font-weight:800;color:#fff;background:#ff8a66;border-radius:999px;padding:4px 9px}
+.pc-apps{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1400px){.pc-home{grid-template-columns:minmax(240px,1fr) 1fr}.pc-apps{grid-template-columns:repeat(3,1fr)}.pc-app{padding:14px 8px}.pc-app span{width:52px;height:52px;font-size:26px}}
+@media (max-width:760px){.pc-diary__row{grid-template-columns:1fr auto}.pc-diary__who{grid-column:1}}
+@media (prefers-reduced-motion:reduce){.pc-app{transition:none}.pc-app:hover{transform:none}}
+
+/* «Vai a…»: menu piccolo e cozy per scegliere la stanza; l'avatar del Boss ci cammina da solo */
+.walk-goto{position:absolute;left:24px;top:88px;pointer-events:auto;display:grid;gap:8px;justify-items:start}
+.walk-goto__button{border:0;border-radius:999px;padding:8px 14px;font:700 13px/1.2 inherit;font-family:inherit;background:#fffaf3;color:#202740;cursor:pointer;box-shadow:0 0 0 1px #ecdcc6 inset,0 10px 22px -14px #3a2a1a88}
+.walk-goto__button:hover,.walk-goto__button[aria-expanded="true"]{background:#ffe9dc}
+.walk-goto__menu{width:220px;max-height:min(340px,calc(100vh - 200px));overflow:auto;background:#fffaf3f2;border-radius:18px;padding:8px;box-shadow:0 18px 36px -18px #3a2a1a99;animation:walk-pop .16s ease-out}
+.walk-goto__menu[hidden]{display:none}
+.walk-goto__menu p{margin:2px 8px 6px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#9a7f62}
+.walk-goto__menu ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.walk-goto__menu button{width:100%;border:0;border-radius:12px;padding:7px 10px;background:transparent;color:#202740;font:600 13px/1.25 inherit;font-family:inherit;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.walk-goto__menu button:hover,.walk-goto__menu button:focus-visible{background:#ffe9dc;outline:none}
+.walk-goto__menu button[aria-current]{color:#9aa0b4;cursor:default}
+.walk-goto__menu small{font-size:11px;color:#c9603f}
+/* nomi delle stanze durante lo spostamento: dimensione fissa, mai sovrapposti (leggibili anche a 1366 px) */
+.travel-labels{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.travel-labels[hidden],.travel-label[hidden]{display:none}
+.travel-label{position:absolute;left:0;top:0;white-space:nowrap;background:#fffaf3e8;color:#202740;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;box-shadow:0 6px 14px -8px #3a2a1a99;will-change:transform}
+.travel-label.is-target{background:#ff7048;color:#fff;font-size:14px;padding:5px 12px;z-index:1}
+.walk-hud--travel .walk-help{display:none}
+.walk-hud--travel::after{content:"🧭 In cammino · W A S D per riprendere il comando · Esc per fermarti";position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#171d30d9;color:#fff;padding:9px 14px;font-size:12px;border-radius:999px;white-space:nowrap}
+@media(max-width:850px){.walk-goto{top:76px;left:16px}.walk-hud--travel::after{display:none}}
+@media (prefers-reduced-motion:reduce){.walk-goto__menu{animation:none}}

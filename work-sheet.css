@@ -1,0 +1,53 @@
+/* Scheda di un lavoro della Plancia */
+.ws{position:fixed;inset:0;z-index:3500;background:#171d3066;display:grid;place-items:center;padding:16px;font-family:"Segoe UI Variable","Segoe UI",Inter,system-ui,sans-serif;color:#202740}
+.ws[hidden]{display:none}
+.ws__panel{background:#fffdf9;border-radius:24px;box-shadow:0 24px 60px -20px #171d3088;width:min(640px,100%);max-height:min(86vh,780px);overflow:auto;padding:22px 24px 24px;display:grid;gap:12px;animation:ws-in .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes ws-in{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.ws-loading{margin:20px 0;color:#6c7390;text-align:center}
+.ws-head{display:flex;gap:14px;align-items:flex-start}
+.ws-head>div{flex:1;min-width:0}
+.ws-head small{color:#6c7390;font-weight:650;font-size:12px;word-break:break-all}
+.ws-head h2{margin:2px 0 2px;font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.ws-head p{margin:0;color:#6c7390;font-size:14px;font-weight:600}
+.ws-face{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;background:radial-gradient(circle at 50% 35%,#fff7ec,#f3e3cf);box-shadow:0 0 0 4px #fff,0 6px 16px -6px #c96a4a66}
+.ws-face--empty{display:block}
+.ws-close{border:0;background:#f3ece2;border-radius:999px;width:36px;height:36px;font-size:16px;cursor:pointer;color:#6c7390;flex:none}
+.ws-close:hover{background:#ffe6dd;color:#b94a2a}
+.ws-chips{display:flex;gap:6px;flex-wrap:wrap}
+.ws-chip{border-radius:999px;padding:4px 10px;font-size:12px;font-weight:750;white-space:nowrap}
+.ws-chip--coral{background:#ffe6dd;color:#b94a2a}.ws-chip--yellow{background:#fff1cf;color:#8a6410}.ws-chip--mint{background:#e2f5ec;color:#2f7d58}
+.ws-chip--violet{background:#efe9fc;color:#5f45b3}.ws-chip--blue{background:#e4eafd;color:#2448d8}
+.ws-what{margin:0;background:#fbf6ee;border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.5}
+.ws-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.ws-btn{border:0;border-radius:999px;padding:11px 16px;font:750 14px/1 inherit;font-family:inherit;cursor:pointer;background:#fff;color:#202740;box-shadow:0 0 0 1.5px #e3d6c4 inset;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.ws-btn:hover{background:#fbf6ee}
+.ws-btn--ok{background:#2f7d58;color:#fff;box-shadow:none}.ws-btn--ok:hover{background:#276a4a}
+.ws-btn--coral{background:#ff7048;color:#fff;box-shadow:none}.ws-btn--coral:hover{background:#e85a33}
+.ws-btn:disabled{opacity:.5;cursor:default}
+.ws-form{display:grid;gap:8px;width:100%}
+.ws-form label{display:grid;gap:5px;font-size:13.5px;font-weight:700}
+.ws-form small{color:#8b8478;font-weight:600}
+.ws-form textarea{width:100%;box-sizing:border-box;border:1.5px solid #e3d6c4;border-radius:12px;padding:9px 11px;font:14px/1.4 inherit;font-family:inherit;resize:vertical}
+.ws-form .ws-btn{justify-self:start}
+.ws-error{margin:0;color:#b94a2a;font-weight:700;font-size:14px}
+.ws__panel h3{margin:6px 0 0;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:#8b8478}
+.ws-desc{margin:0;font-size:14.5px;line-height:1.55;color:#3a4160;white-space:pre-line}
+.ws-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ws-list li{display:flex;gap:8px;align-items:center;background:#fbf6ee;border-radius:14px;padding:9px 12px;font-size:14px}
+.ws-list li>span:not(.ws-chip){flex:1;min-width:0;display:grid;gap:1px}
+.ws-list small{color:#6c7390;font-size:12px}
+.ws-list button,.ws-list a{border:0;border-radius:999px;padding:5px 10px;font:750 12px/1 inherit;font-family:inherit;cursor:pointer;background:#eef1fb;color:#2448d8;text-decoration:none;flex:none}
+.ws-list button{background:#ffe6dd;color:#b94a2a}
+.ws-list--verbale li{align-items:flex-start}
+@media (max-width:560px){.ws__panel{padding:18px}.ws-head h2{font-size:19px}.ws-face{width:52px;height:52px}}
+
+/* carte dei Lavori cliccabili */
+.bd-card[data-task]{cursor:pointer;transition:transform .15s,box-shadow .15s}
+.bd-card[data-task]:hover,.bd-card[data-task]:focus-visible{transform:translateY(-2px);box-shadow:0 10px 22px -12px #6a4a2a55;outline:none}
+/* autorizzazione del progetto e modifiche in un tocco */
+.ws-btn--violet{background:#7955d9;color:#fff;box-shadow:none}
+.ws-project{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px;padding:10px 12px;border-radius:16px;background:#f4f0ff;color:#4b3f78;font-size:.9rem}
+.ws-project small{color:#6c6390}
+.ws-link{border:0;background:none;color:#7955d9;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}
+.ws-form--changes{flex-basis:100%}
+.ws-form button+button{margin-left:6px}

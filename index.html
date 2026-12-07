@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <script src="/demo/demo-mode.js"></script>
+  <link rel="stylesheet" href="/demo/demo-mode.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FacilITy Creative Technology Campus</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/graphics-diagnostics.css">
+  <link rel="stylesheet" href="/people.css">
+  <link rel="stylesheet" href="/navigation-fix.css">
+  <link rel="stylesheet" href="/campus-operational-fixes.css">
+  <link rel="stylesheet" href="/portfolio.css">
+  <link rel="stylesheet" href="/boss-walk.css">
+  <link rel="stylesheet" href="/boss-dashboard.css">
+  <link rel="stylesheet" href="/claudia-chat.css">
+  <link rel="stylesheet" href="/video-overview.css">
+  <link rel="stylesheet" href="/work-sheet.css">
+  <link rel="stylesheet" href="/notification-center.css">
+  <link rel="stylesheet" href="/cozy-ui.css">
+  <link rel="stylesheet" href="/campus-work-board.css">
+  <link rel="stylesheet" href="/window-controls.css">
+  <script src="/graphics-diagnostics.js"></script>
+  <script type="importmap">
+    {"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigazione principale">
+      <div class="brand" aria-label="FacilITy"><span>F</span><b>IT</b><span>y</span></div>
+      <nav>
+        <a href="/mobile.html" title="Direzione Rapida: parla con l'Assistente" style="text-decoration:none"><span aria-hidden="true">📱</span><small>Rapida</small></a>
+        <a href="/richieste.html" title="Le mie richieste e a che punto sono"><span aria-hidden="true">📋</span><small>Richieste</small></a>
+        <button data-view="hq" class="active" title="Campus 3D: chi lavora e dove"><span aria-hidden="true">🏡</span><small>Campus</small></button>
+        <button data-view="dashboard" title="Direzione: cosa ti aspetta oggi"><span aria-hidden="true">📊</span><small>Direzione</small></button>
+        <button data-view="people" title="Team: le persone e i loro incarichi"><span aria-hidden="true">👥</span><small>Team</small></button>
+        <button data-view="projects" title="Progetti"><span aria-hidden="true">📁</span><small>Progetti</small></button>
+      </nav>
+    </aside>
+    <main>
+      <button id="notification-bell" class="notification-bell" type="button" aria-label="Notifiche">🔔 <b id="notification-count">0</b></button>
+      <aside id="notification-center" class="notification-center" hidden><header><h2>Notifiche</h2><button type="button" data-close-notifications>CHIUDI</button></header><div id="notification-list"></div></aside>
+      <section id="hq" class="view active">
+        <div class="campus-header"><div><span>Il campus di FacilITy</span><h1>Benvenuto, Boss</h1></div></div>
+        <div id="scene"></div>
+        <div id="graphics-error" role="alert" hidden></div>
+        <div class="scene-controls"><button id="reset-view" title="Torna alla vista iniziale">↺ Vista iniziale</button><button id="focus-selected" disabled title="Prima clicca una stanza">🔍 Avvicinati</button><button id="enter-walk" class="enter-walk" hidden>🚶 Entra come Boss</button><button id="walk-goto" hidden title="Scegli una stanza: il tuo avatar ci cammina">🧭 Vai a…</button></div>
+        <div class="scene-help">🖱️ Trascina per girare · rotella per avvicinarti · clicca una stanza o una persona</div>
+        <button id="context-panel-toggle" class="context-panel-toggle" type="button" aria-controls="room-info" aria-expanded="true">Chiudi pannello</button><aside id="room-info" class="context-panel"><div class="eyebrow">Come si usa</div><h2>Benvenuto nel campus</h2><p>Clicca una stanza o una persona: qui ti dico cosa fa. Per camminare premi «Entra come Boss», per andare dritto in una stanza «Vai a…».</p></aside>
+        <div id="campus-legend" class="campus-legend"></div>
+      </section>
+      <section id="dashboard" class="view panel">
+        <div class="heading"><div><span>DIREZIONE AZIENDALE</span><h1>Quadro operativo</h1></div><div id="audit" class="verified">Audit in verifica…</div></div>
+        <div id="boss-dashboard" aria-live="polite"></div>
+        <details class="legacy-dashboard"><summary>Dati tecnici completi (vista precedente)</summary>
+        <div id="metrics" class="metrics"></div>
+        <div class="grid"><article><h2>Incarichi</h2><div id="tasks"></div></article><article><h2>Controllo budget</h2><div id="budget"></div><h2>Dipendenti AI</h2><div id="employees"></div></article></div>
+        <section class="portfolio-dashboard" aria-labelledby="portfolio-title"><div class="portfolio-heading"><div><span class="eyebrow">PM-001 / GESTIONE MULTIPROGETTO</span><h2 id="portfolio-title">Dashboard Victoria</h2></div><strong>1 processo AI alla volta</strong></div><div id="portfolio-projects" class="portfolio-projects"></div><div class="portfolio-grid"><article><h3>Gantt e calendario</h3><div id="portfolio-gantt"></div></article><article><h3>Carico dipendenti</h3><div id="portfolio-workload"></div></article><article><h3>Coda e dipendenze</h3><div id="portfolio-queue"></div></article><article><h3>Comunicazioni al Boss</h3><div id="portfolio-communications"></div></article></div></section>
+        </details>
+      </section>
+      <section id="people" class="view panel people-view">
+        <div class="heading"><div><span>PRIMA GIORNATA AZIENDALE</span><h1>Dipendenti e incarichi</h1></div><div class="verified">0 agenti in esecuzione reale</div></div>
+        <div class="people-layout"><div id="employee-directory" class="employee-directory"></div><article id="employee-profile" class="employee-profile"><h2>Seleziona un dipendente</h2><p>Consulta scheda, stato e incarico assegnato.</p></article></div>
+        <button id="localize-employee" class="localize-employee" type="button">LOCALIZZA DIPENDENTE</button>
+        <article class="pilot-panel" aria-labelledby="pilot-title">
+          <div><span class="eyebrow">PILOT CONTROLLATO / HQ001</span><h2 id="pilot-title">Alex — Coordinamento generale</h2><p>Obiettivo predisposto: piano operativo aziendale con priorità, dipendenze, assegnazioni ai reparti e criteri di verifica. Ruflo e Find Skills disattivati.</p></div>
+          <form id="boss-login-form"><label>Credenziale locale Boss<input id="boss-token" type="password" minlength="16" autocomplete="current-password" required></label><button type="submit">SBLOCCA CONTROLLI</button></form>
+          <div id="pilot-controls" class="pilot-controls" hidden><label>Incarico autorizzato<select id="pilot-task-select"><option value="HQ001-PM-MULTI-001" selected>Victoria · Piano operativo integrato</option><option value="P001-COM-001">Sofia · Stella Project Update Kit</option><option value="HQ001-DIR-001">Alex · Piano operativo</option></select></label><button id="start-pilot" type="button" disabled>AVVIA INCARICO</button><button id="stop-pilot" type="button" class="danger" disabled>ARRESTA INCARICO</button><button id="reset-pilot" type="button" class="warning" hidden>RIPRISTINA INCARICO</button><button id="approve-result" type="button" hidden>APPROVA RISULTATO</button><button id="request-revision" type="button" class="warning" hidden>RICHIEDI REVISIONE</button><button id="boss-logout" type="button" class="secondary">BLOCCA CONTROLLI</button></div>
+          <p id="pilot-status" class="form-result" role="status">Controlli Boss in verifica. Nessuna esecuzione AI avviata.</p>
+          <div id="boss-notification" class="boss-notification" hidden><b>CONSEGNA PER IL BOSS</b><span id="boss-notification-message"></span></div>
+          <div id="pilot-diagnostics" class="pilot-diagnostics" hidden><b>DIAGNOSTICA PILOT</b><p id="pilot-diagnostic-message">Nessun errore operativo registrato.</p></div>
+          <small>Incarico predisposto, non eseguito: PM-001 Victoria — piano operativo integrato P001/HQ001. Avvio soltanto manuale Boss.</small>
+        </article>
+        <article class="assignment-panel"><h2>Gestione incarico</h2><form id="assignment-form"><label>Incarico<select id="assignment-task"></select></label><label>Dipendente<select id="assignment-owner"></select></label><label>Priorità<select id="assignment-priority"><option value="normal">Normale</option><option value="high">Alta</option><option value="critical">Critica</option><option value="low">Bassa</option></select></label><label>Scadenza<input id="assignment-due" type="date"></label><button type="submit">Registra assegnazione</button></form><p id="assignment-result" class="form-result">Le assegnazioni restano in attesa; il pannello non avvia agenti.</p></article>
+      </section>
+      <section id="projects" class="view panel"><div class="heading"><div><span>REGISTRO AZIENDALE</span><h1>Progetti isolati</h1></div></div><div id="project-list" class="project-list"></div><form id="source-import-form"><h2>Importa fonte autorizzata</h2><p>Anteprima obbligatoria; massimo 1 MiB. Nessun accesso automatico a repository esterni.</p><label>Progetto<select id="source-project"><option value="P001">P001 · Progetto cliente (riservato)</option><option value="HQ001">HQ001 · FacilITy</option></select></label><label>Titolo<input id="source-title" required></label><label>Provenienza<input id="source-provenance" required></label><label>Data documento<input id="source-date" type="date" required></label><label>Versione<input id="source-version" required></label><label>Dipendente autorizzato<select id="source-employee"><option value="COM-001">COM-001 · Sofia</option></select></label><label>Contenuto Markdown<textarea id="source-content" required></textarea></label><button type="button" id="source-preview">ANTEPRIMA</button><button type="submit" disabled id="source-import">IMPORTA E AUTORIZZA</button><pre id="source-preview-output"></pre></form></section>
+    </main>
+  </div>
+  <script type="module" src="/claudia-chat.js"></script>
+  <script type="module" src="/video-overview.js"></script>
+  <script type="module" src="/team-talk.js"></script>
+  <script type="module" src="/boss-dashboard.js"></script>
+  <script type="module" src="/app.js"></script>
+  <script type="module" src="/window-controls.js"></script>
+</body>
+</html>

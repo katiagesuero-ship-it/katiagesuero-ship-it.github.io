@@ -1,0 +1,49 @@
+/* «Le mie richieste» in stile cozy: toni caldi, carte morbide, testi grandi e leggibili. */
+:root{--ink:#202740;--muted:#5f6684;--card:#fffdf9;--line:#efe6d8;--coral:#ff7048;--blue:#4d6ee0;--green:#2f7d5b;--honey:#b9831a;--purple:#7a5ac9;
+  --shadow:0 18px 40px -26px #7a5a3a88,0 2px 8px #7a5a3a14;--ui:"Segoe UI Variable","Segoe UI",Inter,system-ui,sans-serif;
+  font-family:var(--ui);color:var(--ink);background:linear-gradient(180deg,#fbf6ee 0%,#f4ece0 100%) fixed;font-size:18px;line-height:1.5}
+*{box-sizing:border-box}body{margin:0;min-height:100vh}[hidden]{display:none!important}
+a{color:var(--blue)}
+
+.requests-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 20px;background:#fffaf3e8;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-size:1.15rem;font-weight:750;color:var(--ink);text-decoration:none}.brand b{color:var(--coral)}
+.requests-bar nav{display:flex;gap:6px;flex-wrap:wrap}
+.requests-bar nav a{padding:7px 14px;border-radius:999px;color:var(--muted);font-weight:600;font-size:15px;text-decoration:none}
+.requests-bar nav a:hover,.requests-bar nav a:focus-visible{background:#fff;color:var(--ink);outline:none;box-shadow:var(--shadow)}
+
+.requests-page{max-width:920px;margin:0 auto;padding:28px 20px 60px}
+.requests-intro h1{margin:0 0 8px;font-size:2.1rem;letter-spacing:-.5px}
+.requests-intro p{margin:0 0 16px;color:var(--muted);font-size:1.05rem;max-width:62ch}
+.requests-counts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.count{padding:6px 14px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);font-size:15px;color:var(--muted)}
+.count b{color:var(--ink);font-size:17px}
+h2{font-size:1.3rem;margin:26px 0 12px}
+.requests-error{padding:14px 18px;border-radius:18px;background:#fff1ec;color:#8a3416;font-size:1.05rem}
+
+.requests-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.request{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 18px;border-radius:22px;background:var(--card);box-shadow:var(--shadow);border-left:6px solid var(--line)}
+.done .request{grid-template-columns:minmax(0,1fr);opacity:.9}
+.request.empty{grid-template-columns:1fr;color:var(--muted)}
+.request-place{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#f6eee2;font-weight:800;font-size:1.1rem}
+.request-text{margin:4px 0;font-size:1.12rem;font-weight:600;overflow-wrap:anywhere}
+.request-meta{margin:0;color:var(--muted);font-size:.92rem}
+.request-reason{margin:6px 0 0;color:var(--muted);font-size:.92rem;font-style:italic}
+.request-state{display:inline-block;padding:3px 12px;border-radius:999px;font-size:.85rem;font-weight:700;background:#f2ece3}
+.request-move{display:flex;flex-direction:column;gap:6px}
+.request-move button{width:52px;height:44px;border:0;border-radius:14px;background:#f6eee2;color:var(--ink);font-size:1.2rem;cursor:pointer;transition:background .15s,transform .15s}
+.request-move button:hover:not([disabled]),.request-move button:focus-visible{background:#ffe3d6;outline:2px solid var(--coral);outline-offset:1px}
+.request-move button[disabled]{opacity:.3;cursor:default}
+
+/* colori degli stati */
+.state-da-approvare{border-left-color:var(--coral)}.state-da-approvare .request-state,.count.state-da-approvare{background:#ffe7dd;color:#9a3a14}
+.state-in-coda{border-left-color:var(--honey)}.state-in-coda .request-state,.count.state-in-coda{background:#fbf0d6;color:#7a5608}
+.state-in-lavoro{border-left-color:var(--blue)}.state-in-lavoro .request-state,.count.state-in-lavoro{background:#e4eaff;color:#2c46a8}
+.state-pronta{border-left-color:var(--purple)}.state-pronta .request-state,.count.state-pronta{background:#efe7ff;color:#5a3aa6}
+.state-fatta{border-left-color:var(--green)}.state-fatta .request-state,.count.state-fatta{background:#dff3e8;color:#1f6146}
+.state-chiusa .request-state{background:#eee;color:#555}
+
+.requests-done{margin-top:28px}
+.requests-done summary{cursor:pointer;font-size:1.2rem;font-weight:700;padding:8px 0}
+
+@media (max-width:600px){:root{font-size:17px}.request{grid-template-columns:minmax(0,1fr) auto;gap:10px}.request-place{display:none}.requests-intro h1{font-size:1.7rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -1,0 +1,37 @@
+/* Pannello «Al lavoro adesso» del Campus 3D (public/campus-work-board.js): stile cozy, a sinistra sotto il titolo.
+   Pensato per stare in uno schermo da 1366 px accanto al pannello di destra senza coprirlo. */
+.work-board-slot{position:absolute;z-index:6;left:28px;top:96px;width:290px;max-height:calc(100% - 180px);overflow:auto;overscroll-behavior:contain;pointer-events:auto}
+.work-board{background:#fffdf9f2;border-radius:22px;box-shadow:0 16px 34px -20px #7a5a3a77,0 2px 6px #7a5a3a14;padding:4px 14px 12px;
+  font-family:"Segoe UI Variable","Segoe UI",Inter,system-ui,sans-serif;color:#202740;font-size:13px}
+.work-board summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:10px 2px 6px;font-weight:750;font-size:14px}
+.work-board summary::-webkit-details-marker{display:none}
+.work-board summary::after{content:"▾";margin-left:auto;color:#6c7390;transition:transform .15s}
+.work-board:not([open]) summary::after{transform:rotate(-90deg)}
+.work-board summary span{background:#e8eeff;color:#3a56c8;border-radius:999px;padding:1px 9px;font-size:12px}
+.work-board summary em{font-style:normal;background:#ff8a66;color:#fff;border-radius:999px;padding:1px 9px;font-size:12px}
+.work-board h3{margin:12px 0 6px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#6c7390}
+.work-board ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.work-board button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.work-board button:focus-visible{outline:2px solid #5c7be8;outline-offset:2px;border-radius:8px}
+.work-board__boss{background:#fff1ea;border-radius:16px;padding:10px 12px;margin-top:4px}
+.work-board__boss>b{color:#d4512b}
+.work-board__boss ul{margin-top:6px;gap:4px}
+.work-board__boss li button{font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.work-board__bell{margin-top:8px;background:#ff8a66!important;color:#fff!important;border-radius:999px!important;padding:6px 12px!important;font-size:12px;font-weight:700}
+.work-board__calm{margin:6px 0 0;color:#6c7390}
+.work-board__people li{background:#f6f2ec;border-radius:14px;padding:7px 10px;border-left:4px solid #d9d2c6}
+.work-board__people li.is-real{border-left-color:#4caf7a;background:#eef8f1}
+.work-board__people li button{display:block;width:100%}
+.work-board__people small{color:#6c7390}
+.work-board__task{display:block;margin-top:2px;font-size:12px;color:#4d5570;line-height:1.35}
+.work-board__task i{color:#8a90a8}
+.work-board__flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.work-board__flow li{text-align:center;background:#f6f2ec;border-radius:12px;padding:6px 2px}
+.work-board__flow b{display:block;font-size:16px}
+.work-board__flow small{font-size:10px;color:#6c7390;line-height:1.1;display:block}
+.work-board__flow .step-doing{background:#eef8f1}.work-board__flow .step-boss{background:#fff1ea}.work-board__flow .step-blocked{background:#fdeaea}
+.work-board__flow .is-empty{opacity:.55}
+.walk-mode .work-board-slot{display:none!important}
+@media(max-width:850px){.work-board-slot{left:14px;top:78px;width:250px;max-height:calc(100% - 170px)}}
+@media(max-width:650px){.work-board-slot{left:10px;right:10px;width:auto;top:64px;max-height:40vh}}
+@media(prefers-reduced-motion:reduce){.work-board summary::after{transition:none}}

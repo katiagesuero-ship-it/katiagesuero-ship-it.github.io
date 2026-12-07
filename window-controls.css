@@ -1,0 +1,29 @@
+/* Finestre come in un vero computer: stessi pulsanti, stesso posto (in alto a destra), stile cozy. */
+.win-ctl{display:inline-flex;align-items:center;gap:4px;flex:none;margin-left:auto;padding:3px;border-radius:999px;background:#fff7eccc;box-shadow:0 0 0 1px #f0e2cf,0 4px 12px -8px #3a2a1a55;font-family:"Segoe UI Variable","Segoe UI",Inter,system-ui,sans-serif}
+.win-ctl .win-ctl__btn{all:unset;box-sizing:border-box;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px;font-weight:700;line-height:1;color:#202740;background:#fff;box-shadow:0 0 0 1px #f0e2cf;transition:background .15s,transform .15s,color .15s}
+.win-ctl .win-ctl__btn:hover{background:#fff1e4;transform:translateY(-1px)}
+.win-ctl .win-ctl__btn:focus-visible{outline:3px solid #5c7be8;outline-offset:2px}
+.win-ctl .win-ctl__btn--close:hover{background:#ff8a66;color:#fff}
+.win-ctl .win-ctl__btn--max[aria-pressed="true"]{background:#e6ecff;color:#2448d8}
+.win-ctl .win-ctl__btn[disabled]{opacity:.4;cursor:default;transform:none;background:#fff}
+.win-ctl--float{position:absolute;top:12px;right:12px;z-index:5}
+.win-ctl--page{margin-left:12px}
+
+/* i vecchi pulsanti "chiudi" sparsi: ora c'è ✕ al suo posto fisso (restano attivi per Esc e per il codice) */
+.win-ready :is(header>[data-act="close"],.nc-close,.ws-close,[data-reader-close],.vo__bar [data-vo="close"],.pc-bar [data-pc="off"]){display:none!important}
+
+/* ingrandita: occupa tutto lo schermo, con un piccolo margine morbido */
+.win-max{position:fixed!important;inset:10px!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;margin:0!important;transform:none!important;z-index:5000!important;border-radius:22px!important}
+.boss-pc__monitor.win-max{height:auto!important}
+.ws.win-maxed,.doc-reader.win-maxed{z-index:5000}
+
+/* finestre ridotte: barra in basso al centro, come la barra delle applicazioni */
+.win-dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:5200;display:flex;gap:8px;padding:6px;border-radius:999px;background:#fffaf3ee;box-shadow:0 18px 40px -18px #3a2a1a88,0 0 0 1px #f0e2cf;backdrop-filter:blur(8px);max-width:calc(100vw - 24px);overflow-x:auto;font-family:"Segoe UI Variable","Segoe UI",Inter,system-ui,sans-serif}
+.win-dock[hidden]{display:none}
+.win-dock__chip{display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;padding:7px 14px 7px 10px;border-radius:999px;background:#fff;color:#202740;font:inherit;font-size:13px;box-shadow:0 0 0 1px #f0e2cf;white-space:nowrap;animation:win-dock-in .2s ease-out}
+.win-dock__chip b{max-width:180px;overflow:hidden;text-overflow:ellipsis;font-weight:650}
+.win-dock__chip:hover{background:#fff1e4}
+.win-dock__chip:focus-visible{outline:3px solid #5c7be8;outline-offset:2px}
+@keyframes win-dock-in{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:650px){.win-dock{bottom:76px}.win-ctl .win-ctl__btn{width:34px;height:34px}}
+@media (prefers-reduced-motion:reduce){.win-ctl .win-ctl__btn,.win-dock__chip{transition:none;animation:none}.win-ctl .win-ctl__btn:hover{transform:none}}

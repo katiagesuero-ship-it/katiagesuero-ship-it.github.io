@@ -1,0 +1,4 @@
+html,body{margin:0;height:100%;background:#f4e8d8;font-family:"Segoe UI",Inter,system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0}
+header{position:fixed;left:20px;top:16px;background:#171d30;color:#f5f3ee;padding:9px 14px;font-weight:600;box-shadow:4px 4px 0 #ff7048}
+header span{color:#ff7048;font-weight:800}

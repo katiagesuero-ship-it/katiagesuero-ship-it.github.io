@@ -1,0 +1,70 @@
+/* Schermata iniziale cozy: stessi toni caldi e morbidi della Plancia e della campanella.
+   Caricato per ultimo: ammorbidisce barra laterale, titolo, pannello a destra e pulsanti del Campus 3D. */
+:root{--cz-ink:#202740;--cz-muted:#6c7390;--cz-card:#fffdf9;--cz-coral:#ff8a66;--cz-blue:#5c7be8;
+  --cz-shadow:0 16px 34px -20px #7a5a3a77,0 2px 6px #7a5a3a14;--cz-font:"Segoe UI Variable","Segoe UI",Inter,system-ui,sans-serif}
+
+/* barra laterale */
+.sidebar{background:linear-gradient(180deg,#fffaf3 0%,#f7efe4 100%)!important;color:var(--cz-ink)!important;border-right:0!important;box-shadow:8px 0 30px -20px #7a5a3a66}
+.sidebar .brand{color:var(--cz-ink)}
+.sidebar .brand b{color:#ff7048}
+.sidebar nav{gap:10px}
+.sidebar nav a,.sidebar nav button{width:62px;height:62px;border:0!important;border-radius:20px;background:transparent;color:var(--cz-muted)!important;text-decoration:none!important;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:var(--cz-font);cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s}
+.sidebar nav a:hover,.sidebar nav button:hover{background:#ffffffb3!important;transform:translateY(-1px)}
+.sidebar nav button.active{background:#fff!important;color:var(--cz-ink)!important;box-shadow:var(--cz-shadow)}
+.sidebar nav button.active span{color:var(--cz-blue)}
+.sidebar nav span{font-weight:800;font-size:14px}
+.sidebar nav small{font-size:11px;font-weight:600}
+.sidebar .phase{color:var(--cz-muted)!important}
+
+/* titolo e stato */
+.campus-header span{color:var(--cz-muted)!important;letter-spacing:1.4px}
+.campus-header h1{color:var(--cz-ink)!important;font-family:var(--cz-font);font-weight:750;letter-spacing:-.6px}
+.campus-header .status{background:var(--cz-card)!important;color:var(--cz-ink)!important;border-radius:999px;box-shadow:var(--cz-shadow)!important;font-size:11px;letter-spacing:.5px;padding:9px 15px}
+
+/* pannello a destra */
+.context-panel{background:#fffdf9f0!important;border:0!important;border-radius:26px;box-shadow:0 30px 60px -30px #5a3a2a88,0 3px 10px #7a5a3a18!important;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:var(--cz-font)}
+.context-panel .eyebrow{color:#ff7048!important}
+.context-panel h2{color:var(--cz-ink)!important;letter-spacing:-.4px}
+.context-panel p{color:#4d5570!important}
+.context-meta{border-top-color:#efe6d8!important}
+.context-panel-toggle{background:var(--cz-card)!important;color:var(--cz-ink)!important;border-radius:999px;box-shadow:var(--cz-shadow)!important;font-family:var(--cz-font);font-size:11px;padding:8px 14px;cursor:pointer}
+
+/* pulsanti in basso e aiuto */
+.scene-controls{gap:10px}
+.scene-controls button{border-radius:999px!important;background:var(--cz-card)!important;color:var(--cz-ink)!important;box-shadow:var(--cz-shadow)!important;
+  padding:12px 18px!important;font-family:var(--cz-font);font-size:13px!important;font-weight:700;transition:transform .15s,background .15s}
+.scene-controls button:hover:not(:disabled){background:#fff!important;transform:translateY(-1px)}
+.scene-controls button:disabled{opacity:.55}
+.scene-controls .enter-walk{background:var(--cz-coral)!important;color:#fff!important}
+.scene-controls .enter-walk:hover{background:#ff7a52!important}
+.scene-help{border-radius:999px;background:#202740c7!important;font-family:var(--cz-font)}
+.campus-legend span{border-radius:50%}
+
+/* Campus, prima tappa del percorso del Boss: icone e parole al posto delle sigle, testi semplici */
+.sidebar nav span{font-size:24px;line-height:1;font-weight:400}
+.sidebar nav a:not(:hover) span,.sidebar nav button:not(.active):not(:hover) span{filter:saturate(.75)}
+.campus-header span{text-transform:none;font-size:13px;font-weight:650;letter-spacing:.2px}
+.context-panel .eyebrow{text-transform:none;letter-spacing:.2px;font-size:13px}
+.context-panel p.cozy-now{font-size:16px;font-weight:650;color:var(--cz-ink)!important;background:#fff4ec;border-radius:14px;padding:10px 12px}
+.context-panel p.cozy-hint{font-size:13px;color:var(--cz-muted)!important}
+.context-panel-toggle{text-transform:none;font-weight:700;font-size:12px!important}
+.avatar-actions{gap:10px!important;margin-top:14px;padding-top:12px;border-top:1px solid #efe6d8;font-family:var(--cz-font)}
+.avatar-actions p{margin:0!important;font-size:14px}
+.avatar-actions .cozy-boss{background:#ffe6dd;color:#9a3b20!important;border-radius:12px;padding:8px 10px}
+.avatar-actions textarea{border:0;border-radius:16px;background:#f7f0e6;padding:11px 13px;font:14px/1.45 var(--cz-font);color:var(--cz-ink);resize:vertical;outline:none}
+.avatar-actions textarea:focus{box-shadow:0 0 0 2px #ffb59a}
+.avatar-actions button{border:0;border-radius:999px;padding:10px 14px;font:700 13px var(--cz-font);background:#fff;color:var(--cz-ink);box-shadow:0 0 0 1.5px #e3d6c4 inset;cursor:pointer;text-align:left}
+.avatar-actions button:hover{background:#fff1e4}
+.avatar-actions [data-send-avatar]{background:var(--cz-coral);color:#fff;box-shadow:none}
+.avatar-actions [data-send-avatar]:hover{background:#ff7a52}
+.cozy-legend summary{cursor:pointer;color:var(--cz-muted);font-size:12.5px;font-weight:650}
+.cozy-legend .state-legend{margin-top:8px}
+.state-legend span{border:0!important;border-radius:999px;background:#fbf6ee!important;color:var(--cz-ink)!important;padding:4px 9px!important;font-size:12px}
+.state-legend i{box-shadow:none!important;outline:0!important}
+.scene-help{font-size:12px!important;padding:9px 15px!important}
+#graphics-error{background:var(--cz-card);color:var(--cz-ink);border:0;border-radius:22px;border-top:6px solid var(--cz-coral);box-shadow:0 30px 60px -30px #5a3a2a88,0 3px 10px #7a5a3a18;font:500 15px/1.5 var(--cz-font)}
+#graphics-error strong{text-transform:none;letter-spacing:0;font-size:18px;margin-bottom:6px}
+#graphics-error small{display:block;margin-top:10px;color:var(--cz-muted);font-size:12px}
+@media(max-width:650px){.sidebar nav span{font-size:20px}}

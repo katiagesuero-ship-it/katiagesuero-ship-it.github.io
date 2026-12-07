@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="it"><head>
+  <script src="/demo/demo-mode.js"></script>
+  <link rel="stylesheet" href="/demo/demo-mode.css"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbf6ee"><title>Le mie richieste · FacilITy</title><link rel="icon" href="/icons/facility.svg"><link rel="stylesheet" href="/richieste.css"><link rel="stylesheet" href="/window-controls.css"></head>
+<body>
+<header class="requests-bar"><a href="/" class="brand"><span>Facil</span><b>IT</b><span>y</span></a><nav aria-label="Vai a"><a href="/">Campus 3D</a><a href="/mobile.html">Direzione Rapida</a></nav></header>
+<main class="requests-page">
+  <section class="requests-intro"><h1>Le mie richieste</h1><p>Tutto quello che hai chiesto, in un solo posto: riunioni, colloqui, chat con Claudia e Direzione Rapida. Con <b>▲</b> e <b>▼</b> scegli l’ordine: Claudia e la squadra le fanno in quest’ordine, dalla prima in alto.</p><div id="requests-counts" class="requests-counts" aria-live="polite"></div></section>
+  <p id="requests-error" class="requests-error" role="alert" hidden></p>
+  <section aria-labelledby="active-title"><h2 id="active-title">Da fare, nell’ordine che hai scelto</h2><ol id="requests-active" class="requests-list"></ol></section>
+  <details class="requests-done"><summary>Fatte e chiuse</summary><ul id="requests-done" class="requests-list done"></ul></details>
+</main>
+<script type="module" src="/richieste.js"></script><script type="module" src="/window-controls.js"></script>
+</body></html>
